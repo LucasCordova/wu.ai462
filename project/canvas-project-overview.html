@@ -1,0 +1,57 @@
+<!-- AI 462 - Spring 2027 - Canvas page: Team Project Overview (linked from the home page).
+     Paste into the Canvas Rich Content Editor (HTML view). Canvas strips <style> and webfonts,
+     so every style is inline. Palette and components: theme/README.md, theme/canvas-components.html. -->
+<div style="font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif; color: #2d3b45; line-height: 1.6;">
+    <p><img style="width: 100%;" src="https://raw.githubusercontent.com/LucasCordova/wu.ai462/main/course-assets/header.png" alt="AI 462: MLOps and Production AI Systems" /></p>
+    <h1 style="color: #1b1838; border-bottom: 3px solid #6d5dfc; padding-bottom: 8px; margin-bottom: 18px;">Team Project Overview</h1>
+    <p>Over the semester, your team designs, builds, and operates <strong>one production ML system</strong> on a problem you choose. The model itself can be simple; the system around it is the point. By the end, your model is versioned, containerized, served through an API, deployed automatically, monitored for drift, and able to retrain itself, and you can show all of it working live.</p>
+    <div style="background-color: #f1effe; border-left: 4px solid #6d5dfc; padding: 14px 18px; margin: 22px 0;">
+        <p style="margin: 0 0 6px 0; font-family: 'Courier New', monospace; letter-spacing: 2px; color: #1b1838;"><strong>THE ONE-SENTENCE VERSION</strong></p>
+        <div style="margin: 0;"><p style="margin: 0;">Pick a prediction problem someone would actually use, then make it survive contact with production.</p></div>
+    </div>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Teams</h2>
+    <p>Teams of <strong>2 or 3</strong>, formed in week 3 (team matching in class on Thursday, January 28). Every member must understand the whole system and present part of it; each milestone includes a short peer evaluation.</p>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Choosing a Problem</h2>
+    <ul>
+        <li style="margin-bottom: 8px;"><strong>Data you can get and refresh.</strong> A public dataset that updates (transit, weather, air quality, sports, prices, public APIs) makes drift and retraining real. A static dataset is acceptable if you simulate new data arriving over time.</li>
+        <li style="margin-bottom: 8px;"><strong>A user and a serving pattern.</strong> Who calls your model, and how fast do they need an answer? Batch, real-time, and streaming are all fine; you must justify your choice.</li>
+        <li style="margin-bottom: 8px;"><strong>A model that trains in minutes on a laptop.</strong> Scikit-learn, gradient boosting, or a small neural network. No GPUs required, and no paid cloud services.</li>
+        <li style="margin-bottom: 8px;"><strong>Something that can go wrong.</strong> You will be asked to show how your system detects and recovers from a failure.</li>
+    </ul>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Milestones</h2>
+    <table style="border-collapse: collapse; width: 100%; margin: 14px 0 26px 0;">
+        <thead>
+            <tr style="background-color: #1b1838; color: #ffffff;"><th style="padding: 10px 12px; text-align: left; border: 1px solid #dddbee;">Milestone</th><th style="padding: 10px 12px; text-align: left; border: 1px solid #dddbee;">Due</th><th style="padding: 10px 12px; text-align: left; border: 1px solid #dddbee;">Weight</th><th style="padding: 10px 12px; text-align: left; border: 1px solid #dddbee;">What it shows</th></tr>
+        </thead>
+        <tbody>
+            <tr><td style="padding: 10px 12px; white-space: nowrap; border: 1px solid #dddbee; vertical-align: top;">Teams and topic</td><td style="padding: 10px 12px; white-space: nowrap; border: 1px solid #dddbee; vertical-align: top;">Fri, Feb 5</td><td style="padding: 10px 12px; white-space: nowrap; border: 1px solid #dddbee; vertical-align: top;"></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Team members, a one-paragraph problem statement, and the data source</td></tr>
+            <tr style="background-color: #f6f5fe;"><td style="padding: 10px 12px; white-space: nowrap; border: 1px solid #dddbee; vertical-align: top;">Proposal</td><td style="padding: 10px 12px; white-space: nowrap; border: 1px solid #dddbee; vertical-align: top;">Mon, Feb 22</td><td style="padding: 10px 12px; white-space: nowrap; border: 1px solid #dddbee; vertical-align: top;">4%</td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Problem, users, serving pattern and latency needs, success metrics (model and business), data plan, risks, and an architecture sketch</td></tr>
+            <tr><td style="padding: 10px 12px; white-space: nowrap; border: 1px solid #dddbee; vertical-align: top;">Milestone 1</td><td style="padding: 10px 12px; white-space: nowrap; border: 1px solid #dddbee; vertical-align: top;">Fri, Mar 19</td><td style="padding: 10px 12px; white-space: nowrap; border: 1px solid #dddbee; vertical-align: top;">6%</td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Reproducible pipeline: versioned data (DVC), tracked experiments and a registered model (MLflow), a Docker image, and a FastAPI prediction service with tests</td></tr>
+            <tr style="background-color: #f6f5fe;"><td style="padding: 10px 12px; white-space: nowrap; border: 1px solid #dddbee; vertical-align: top;">Milestone 2</td><td style="padding: 10px 12px; white-space: nowrap; border: 1px solid #dddbee; vertical-align: top;">Fri, Apr 9</td><td style="padding: 10px 12px; white-space: nowrap; border: 1px solid #dddbee; vertical-align: top;">6%</td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Operated system: CI/CD with GitHub Actions, a deployed service (local Kubernetes or a free host), monitoring with a drift report and an alert, and an orchestrated retraining trigger</td></tr>
+            <tr><td style="padding: 10px 12px; white-space: nowrap; border: 1px solid #dddbee; vertical-align: top;">Presentation</td><td style="padding: 10px 12px; white-space: nowrap; border: 1px solid #dddbee; vertical-align: top;">Thu, Apr 22</td><td style="padding: 10px 12px; white-space: nowrap; border: 1px solid #dddbee; vertical-align: top;">6%</td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">A live demo and design defense, including one incident your system detected and survived</td></tr>
+            <tr style="background-color: #f6f5fe;"><td style="padding: 10px 12px; white-space: nowrap; border: 1px solid #dddbee; vertical-align: top;">Final deliverable</td><td style="padding: 10px 12px; white-space: nowrap; border: 1px solid #dddbee; vertical-align: top;">Finals week</td><td style="padding: 10px 12px; white-space: nowrap; border: 1px solid #dddbee; vertical-align: top;">8%</td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Repository, design document, runbook, and a blameless postmortem of an injected incident</td></tr>
+        </tbody>
+    </table>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">What Every Milestone Submission Includes</h2>
+    <ul>
+        <li style="margin-bottom: 8px;">A link to your team repository and the <strong>tag</strong> for the milestone (for example, <code>m1</code>), so the graded version is fixed.</li>
+        <li style="margin-bottom: 8px;">A <code>README.md</code> that lets a stranger run your system from a fresh clone in under 10 minutes.</li>
+        <li style="margin-bottom: 8px;">An AI-use note, as required by the syllabus.</li>
+        <li style="margin-bottom: 8px;">A short peer evaluation from each member (submitted individually in Canvas).</li>
+    </ul>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Grading</h2>
+    <p>Each milestone is graded with a rubric posted on its Canvas assignment. Across all milestones, the criteria are the same four questions:</p>
+    <table style="border-collapse: collapse; width: 100%; margin: 14px 0 26px 0;">
+        <thead>
+            <tr style="background-color: #1b1838; color: #ffffff;"><th style="padding: 10px 12px; text-align: left; border: 1px solid #dddbee;">Criterion</th><th style="padding: 10px 12px; text-align: left; border: 1px solid #dddbee;">The question it asks</th></tr>
+        </thead>
+        <tbody>
+            <tr><td style="padding: 10px 12px; white-space: nowrap; border: 1px solid #dddbee; vertical-align: top;">Works</td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Does it run from a fresh clone, and does it do what the milestone asks?</td></tr>
+            <tr style="background-color: #f6f5fe;"><td style="padding: 10px 12px; white-space: nowrap; border: 1px solid #dddbee; vertical-align: top;">Reproducible</td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Can someone else get the same result from the same commit?</td></tr>
+            <tr><td style="padding: 10px 12px; white-space: nowrap; border: 1px solid #dddbee; vertical-align: top;">Operable</td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Would someone on call know when it is broken, and what to do?</td></tr>
+            <tr style="background-color: #f6f5fe;"><td style="padding: 10px 12px; white-space: nowrap; border: 1px solid #dddbee; vertical-align: top;">Explained</td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Are the design decisions written down and justified?</td></tr>
+        </tbody>
+    </table>
+    <p>Late milestones lose 5% per day, up to five days; the presentation cannot be made up. See the syllabus for the full late policy.</p>
+
+</div>

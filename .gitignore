@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+# decks: generated per build
+lectures/**/deck.json
+theme/slidescom/deck.json
+# never commit textbooks or other copyrighted PDFs
+books/
+*.pdf
+# instructor-only material
+resources/

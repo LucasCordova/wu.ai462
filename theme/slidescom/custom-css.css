@@ -1,0 +1,121 @@
+/* AI 462 "Telemetry" theme for slides.com decks.
+   Paste ONCE into the deck's Custom CSS (deck settings > Style > Custom CSS), or save it
+   as the "AI 462 Telemetry" theme. Mirrors theme/README.md.
+
+   Classes (tl_slides.py emits each one WITH the same styling inline, so a deck renders
+   correctly without this file; pasting it adds web fonts, the status progress bar, and
+   one place to retune the look):
+     .tl-kicker        small mono label ("// STAGE 02", course line)
+     .tl-h1            title-slide / section-divider heading (white on Night)
+     .tl-sub           divider subtitle;  .tl-sub.mono for the title slide course line
+     .tl-h2            slide title with the four-segment status underline
+     .tl-p             body paragraph;  .tl-muted  footnote
+     .tl-list          ul/ol with violet markers (.sm 24px, .xs 22px)
+     .tl-box + kind    definition | production | lab | failure | takeaway | assignment | demo
+                       label in a child .tl-label
+     .tl-code          <pre> code panel; inline <code> styled globally
+     .tl-table         data table (.c centered cell, .hl highlighted cell)
+     .tl-pill + color  inline tag: .violet .green .amber .red
+     .tl-cap           small mono caption under a figure */
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+.reveal {
+  --tl-night: #15123a;
+  --tl-ink: #1b1838;
+  --tl-body: #23213f;
+  --tl-slate: #5d5b7a;
+  --tl-violet: #6d5dfc;
+  --tl-violet-light: #a79dff;
+  --tl-green: #22c55e;
+  --tl-green-dark: #15803d;
+  --tl-amber: #f5a524;
+  --tl-amber-dark: #b7791f;
+  --tl-red: #ef4444;
+  --tl-line: #dddbee;
+  --tl-panel: #f6f5fe;
+  --tl-sans: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --tl-head: "Manrope", "Avenir Next", "Helvetica Neue", sans-serif;
+  --tl-mono: "IBM Plex Mono", Menlo, Consolas, monospace;
+  font-family: var(--tl-sans);
+  color: var(--tl-body);
+}
+
+/* status-gradient progress bar */
+.reveal .progress { height: 5px; }
+.reveal .progress span {
+  background: linear-gradient(90deg, var(--tl-violet), var(--tl-green), var(--tl-amber), var(--tl-red));
+}
+
+/* headings */
+.reveal .tl-h2 {
+  margin: 0; text-align: left;
+  font-family: var(--tl-head); font-size: 42px; font-weight: 800; letter-spacing: -0.01em;
+  color: var(--tl-ink); padding-bottom: 12px;
+  background-image: linear-gradient(90deg, var(--tl-violet) 0 25%, var(--tl-green) 25% 50%, var(--tl-amber) 50% 75%, var(--tl-red) 75% 100%);
+  background-repeat: no-repeat; background-size: 160px 4px; background-position: left bottom;
+}
+.reveal .tl-kicker {
+  font-family: var(--tl-mono); font-size: 16px; font-weight: 600; letter-spacing: 0.32em;
+  color: var(--tl-violet); text-align: left; margin-bottom: 22px; text-transform: uppercase;
+}
+.reveal .tl-h1 {
+  margin: 0; text-align: left;
+  font-family: var(--tl-head); font-size: 66px; font-weight: 800; letter-spacing: -0.02em;
+  line-height: 1.05; color: #ffffff;
+}
+.reveal .tl-sub { margin: 18px 0 0; text-align: left; font-family: var(--tl-sans); font-size: 26px; color: #b9b5e6; }
+.reveal .tl-sub.mono { font-family: var(--tl-mono); font-size: 22px; letter-spacing: 0.08em; color: var(--tl-green); }
+
+/* body */
+.reveal .tl-p { margin: 0; text-align: left; font-family: var(--tl-sans); font-size: 26px; line-height: 1.5; color: var(--tl-body); }
+.reveal .tl-muted { margin: 16px 0 0; text-align: left; font-family: var(--tl-sans); font-size: 21px; line-height: 1.4; color: var(--tl-slate); }
+.reveal .tl-cap { margin: 0; text-align: center; font-family: var(--tl-mono); font-size: 14px; letter-spacing: 0.05em; color: var(--tl-slate); }
+.reveal .tl-list { display: block; margin: 0; padding-left: 34px; text-align: left; font-family: var(--tl-sans); font-size: 26px; line-height: 1.5; color: var(--tl-violet); }
+.reveal .tl-list.sm { font-size: 24px; }
+.reveal .tl-list.xs { font-size: 22px; }
+.reveal .tl-list li { margin: 4px 0; }
+.reveal .tl-list li > span { color: var(--tl-body); }
+
+/* inline code */
+.reveal code {
+  font-family: var(--tl-mono); font-size: 0.9em; color: #3b2fb8;
+  background: rgba(109, 93, 252, 0.09); border-radius: 4px; padding: 1px 6px;
+}
+
+/* code panel */
+.reveal .tl-code {
+  margin: 0; background: #14122e; color: #e8e6ff; border-radius: 10px;
+  border-top: 4px solid var(--tl-violet); padding: 16px 20px; text-align: left;
+  font-family: var(--tl-mono); font-size: 19px; line-height: 1.5; white-space: pre; box-shadow: none; width: auto;
+}
+
+/* callout boxes */
+.reveal .tl-box { margin: 20px 0 0; padding: 12px 20px; border-radius: 8px; text-align: left; border: 1px solid; border-left-width: 5px; }
+.reveal .tl-box .tl-label { font-family: var(--tl-mono); font-size: 13px; font-weight: 600; letter-spacing: 0.26em; margin-bottom: 4px; }
+.reveal .tl-box p { margin: 0; font-family: var(--tl-sans); font-size: 23px; line-height: 1.45; color: var(--tl-body); }
+.reveal .tl-box.definition, .reveal .tl-box.assignment { border-color: rgba(109,93,252,0.30); border-left-color: var(--tl-violet); background: rgba(109,93,252,0.06); }
+.reveal .tl-box.definition .tl-label, .reveal .tl-box.assignment .tl-label { color: var(--tl-violet); }
+.reveal .tl-box.production, .reveal .tl-box.demo { border-color: rgba(34,197,94,0.35); border-left-color: var(--tl-green); background: rgba(34,197,94,0.07); }
+.reveal .tl-box.production .tl-label, .reveal .tl-box.demo .tl-label { color: var(--tl-green-dark); }
+.reveal .tl-box.lab { border-color: rgba(245,165,36,0.45); border-left-color: var(--tl-amber); background: rgba(245,165,36,0.10); }
+.reveal .tl-box.lab .tl-label { color: var(--tl-amber-dark); }
+.reveal .tl-box.failure { border-color: rgba(239,68,68,0.35); border-left-color: var(--tl-red); background: rgba(239,68,68,0.06); }
+.reveal .tl-box.failure .tl-label { color: #c53030; }
+.reveal .tl-box.takeaway { border-color: rgba(27,24,56,0.25); border-left-color: var(--tl-ink); background: rgba(27,24,56,0.05); }
+.reveal .tl-box.takeaway .tl-label { color: var(--tl-ink); }
+
+/* tables */
+.reveal .tl-table { width: 100%; border-collapse: collapse; font-family: var(--tl-sans); font-size: 22px; text-align: left; color: var(--tl-body); margin: 0; }
+.reveal .tl-table th { background: var(--tl-ink); color: #ffffff; font-weight: 600; padding: 10px 14px; border: 1px solid var(--tl-ink); }
+.reveal .tl-table td { padding: 9px 14px; border: 1px solid var(--tl-line); }
+.reveal .tl-table tr:nth-child(even) td { background: var(--tl-panel); }
+.reveal .tl-table td.c { text-align: center; }
+.reveal .tl-table td.hl { background: rgba(245,165,36,0.16); font-weight: 600; }
+
+/* pills */
+.reveal .tl-pill { display: inline-block; font-family: var(--tl-mono); font-size: 0.72em; font-weight: 600; letter-spacing: 0.04em; padding: 2px 10px; border-radius: 999px; vertical-align: middle; }
+.reveal .tl-pill.violet { background: rgba(109,93,252,0.14); color: #3b2fb8; }
+.reveal .tl-pill.green { background: rgba(34,197,94,0.16); color: var(--tl-green-dark); }
+.reveal .tl-pill.amber { background: rgba(245,165,36,0.20); color: #8a5a10; }
+.reveal .tl-pill.red { background: rgba(239,68,68,0.14); color: #b42323; }
