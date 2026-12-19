@@ -1,0 +1,54 @@
+<!-- AI 462 - Spring 2027 - Canvas assignment description: A7: Orchestrated Pipeline. No due date in the text; set it in Canvas. Put the GitHub Classroom invitation link on the Canvas assignment.
+     Paste into the Canvas Rich Content Editor (HTML view). Canvas strips <style> and webfonts,
+     so every style is inline. Palette and components: theme/README.md, theme/canvas-components.html. -->
+<div style="font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif; color: #2d3b45; line-height: 1.6;">
+    <p><img style="width: 100%;" src="https://willamette.instructure.com/files/3420564/download?download_frd=1" alt="AI 462: MLOps and Production AI Systems" /></p>
+    <h1 style="color: #1b1838; border-bottom: 3px solid #6d5dfc; padding-bottom: 8px; margin-bottom: 18px;">A7: Orchestrated Pipeline</h1>
+    <p style="font-size: 1.05em;"><span style="display: inline-block; background-color: #6d5dfc; color: #ffffff; font-size: 0.75em; font-weight: bold; letter-spacing: 1px; padding: 0 10px; border-radius: 10px;">ASSIGNMENT</span> &nbsp;<a href="/courses/COURSE_ID/pages/week-9">Week 9</a> &middot; MLPS Ch. 18; Ch. 16 (Retraining Your Model) &middot; individual &middot; 4.5% of the course grade</p>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Overview</h2>
+    <p>A pipeline that someone has to remember to run is not automated. You turn ride-eta's ingest, validate, train, evaluate, and register steps into a Prefect flow that runs on a schedule, retries what is flaky, and stops when it should.</p>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Learning Objectives</h2>
+    <p>By completing this assignment, you will be able to:</p>
+    <ul>
+        <li style="margin-bottom: 8px;">Express a training pipeline as a flow of tasks with clear inputs and outputs.</li>
+        <li style="margin-bottom: 8px;">Use retries, timeouts, and caching to handle unreliable steps.</li>
+        <li style="margin-bottom: 8px;">Schedule a pipeline and pass parameters to it.</li>
+        <li style="margin-bottom: 8px;">Design a retraining trigger and decide what it should and should not do automatically.</li>
+    </ul>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">What to Build</h2>
+    <ol>
+        <li style="margin-bottom: 8px;">Write a Prefect flow, <code>retrain</code>, with tasks for ingest, validate, train, evaluate, and register. Reuse your existing functions; the flow should be thin.</li>
+        <li style="margin-bottom: 8px;">Give ingest three retries with backoff and a timeout. The starter includes a flaky download mode (<code>FLAKY=1</code>) to prove it works.</li>
+        <li style="margin-bottom: 8px;">Cache the ingest task so rerunning the same month does not download again.</li>
+        <li style="margin-bottom: 8px;">Deploy the flow with a weekly schedule and parameters for the data month and promotion thresholds. Run it with a local Prefect server.</li>
+        <li style="margin-bottom: 8px;">End the flow by calling your A4 promotion rule. The flow registers a challenger every time but promotes only when the rule passes.</li>
+    </ol>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Evidence in REPORT.md</h2>
+    <ul>
+        <li style="margin-bottom: 8px;">A screenshot of the Prefect UI showing a run with a retried task.</li>
+        <li style="margin-bottom: 8px;">A screenshot or log of a run where validation stopped the flow.</li>
+        <li style="margin-bottom: 8px;">One paragraph: what should trigger retraining for ride-eta (schedule, drift, or volume), and what should still need a human.</li>
+    </ul>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Submitting</h2>
+    <ol>
+        <li style="margin-bottom: 8px;">Accept the assignment on GitHub Classroom (the link is on this assignment in Canvas). Your repository starts from a working solution to the previous assignment, so a rough week never blocks the next one.</li>
+        <li style="margin-bottom: 8px;">Commit as you go and push to <code>main</code>. The GitHub Actions checks run on every push; a green check is the minimum bar, not the grade.</li>
+        <li style="margin-bottom: 8px;">Fill in <code>REPORT.md</code>: what you built, the evidence asked for below, what broke along the way, and your AI-use note (see the <a href="/courses/COURSE_ID/assignments/syllabus">Syllabus</a>).</li>
+        <li style="margin-bottom: 8px;">Submit the URL of your repository here in Canvas. The last commit before the deadline is graded.</li>
+    </ol>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Rubric</h2>
+    <table style="border-collapse: collapse; width: 100%; margin: 14px 0 26px 0;">
+        <thead>
+            <tr style="background-color: #1b1838; color: #ffffff;"><th style="padding: 10px 12px; text-align: left; border: 1px solid #dddbee;">Criterion</th><th style="padding: 10px 12px; text-align: left; border: 1px solid #dddbee;">Full credit looks like</th><th style="padding: 10px 12px; text-align: center; border: 1px solid #dddbee;">Points</th></tr>
+        </thead>
+        <tbody>
+            <tr><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Flow design</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Thin flow over tested functions; tasks have clear inputs and outputs.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">25</td></tr>
+            <tr style="background-color: #f6f5fe;"><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Reliability</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Retries, timeout, and caching all demonstrated.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">25</td></tr>
+            <tr><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Scheduling and parameters</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Deployment runs on a schedule with parameters.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">20</td></tr>
+            <tr style="background-color: #f6f5fe;"><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Promotion and REPORT.md</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Registers every run and promotes only on a pass; the trigger reasoning is specific.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">30</td></tr>
+            <tr style="background-color: #1b1838; color: #ffffff;"><td style="padding: 10px 12px; border: 1px solid #dddbee;" colspan="2"><strong>Total</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center;"><strong>100</strong></td></tr>
+        </tbody>
+    </table>
+    <p>Tool links are on the <a href="/courses/COURSE_ID/pages/resources">Resources</a> page. Late work needs a late token: see the <a href="/courses/COURSE_ID/assignments/syllabus">Syllabus</a> for the policy.</p>
+
+</div>

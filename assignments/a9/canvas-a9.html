@@ -1,0 +1,54 @@
+<!-- AI 462 - Spring 2027 - Canvas assignment description: A9: Monitoring and Drift. No due date in the text; set it in Canvas. Put the GitHub Classroom invitation link on the Canvas assignment.
+     Paste into the Canvas Rich Content Editor (HTML view). Canvas strips <style> and webfonts,
+     so every style is inline. Palette and components: theme/README.md, theme/canvas-components.html. -->
+<div style="font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif; color: #2d3b45; line-height: 1.6;">
+    <p><img style="width: 100%;" src="https://willamette.instructure.com/files/3420564/download?download_frd=1" alt="AI 462: MLOps and Production AI Systems" /></p>
+    <h1 style="color: #1b1838; border-bottom: 3px solid #6d5dfc; padding-bottom: 8px; margin-bottom: 18px;">A9: Monitoring and Drift</h1>
+    <p style="font-size: 1.05em;"><span style="display: inline-block; background-color: #6d5dfc; color: #ffffff; font-size: 0.75em; font-weight: bold; letter-spacing: 1px; padding: 0 10px; border-radius: 10px;">ASSIGNMENT</span> &nbsp;<a href="/courses/COURSE_ID/pages/week-12">Week 12</a> &middot; MLPS Ch. 16 (Monitoring for Model Decay) &middot; individual &middot; 4.5% of the course grade</p>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Overview</h2>
+    <p>Models fail quietly: the service stays up while the predictions get worse. You give ride-eta eyes. It gets service metrics, a dashboard, logged predictions, a drift report, and an alert that fires when the world changes.</p>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Learning Objectives</h2>
+    <p>By completing this assignment, you will be able to:</p>
+    <ul>
+        <li style="margin-bottom: 8px;">Instrument a model service with metrics that matter for operations and for the model.</li>
+        <li style="margin-bottom: 8px;">Log predictions so they can be joined to outcomes later.</li>
+        <li style="margin-bottom: 8px;">Detect data drift between a reference and a current window.</li>
+        <li style="margin-bottom: 8px;">Write alerts that fire on real problems and stay quiet otherwise.</li>
+    </ul>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">What to Build</h2>
+    <ol>
+        <li style="margin-bottom: 8px;">Expose Prometheus metrics from the API: request count, latency histogram, error count, and a histogram of predicted durations.</li>
+        <li style="margin-bottom: 8px;">Run Prometheus and Grafana with Docker Compose. Commit a Grafana dashboard (as JSON) with latency p95, error rate, request rate, and the prediction distribution.</li>
+        <li style="margin-bottom: 8px;">Log every prediction (inputs, output, model version, timestamp) to <code>logs/predictions/</code> as parquet.</li>
+        <li style="margin-bottom: 8px;">Write <code>uv run ride-eta drift</code>, which builds an <a href="https://docs.evidentlyai.com/" target="_blank" rel="noopener">Evidently</a> drift report comparing the training month to the logged predictions, saves the HTML, and pushes a drift score metric.</li>
+        <li style="margin-bottom: 8px;">Write two Prometheus alert rules: p95 latency over 300 ms for 5 minutes, and drift score over your threshold. Replay the provided drifted traffic (<code>scripts/replay.py --month 2026-07</code>) and show the drift alert firing.</li>
+    </ol>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Evidence in REPORT.md</h2>
+    <ul>
+        <li style="margin-bottom: 8px;">A dashboard screenshot during normal traffic and during the replay.</li>
+        <li style="margin-bottom: 8px;">The drift report's most-drifted features, and the alert firing.</li>
+        <li style="margin-bottom: 8px;">One paragraph: which drifted feature would you expect to hurt accuracy most, and how you would confirm it once labels arrive.</li>
+    </ul>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Submitting</h2>
+    <ol>
+        <li style="margin-bottom: 8px;">Accept the assignment on GitHub Classroom (the link is on this assignment in Canvas). Your repository starts from a working solution to the previous assignment, so a rough week never blocks the next one.</li>
+        <li style="margin-bottom: 8px;">Commit as you go and push to <code>main</code>. The GitHub Actions checks run on every push; a green check is the minimum bar, not the grade.</li>
+        <li style="margin-bottom: 8px;">Fill in <code>REPORT.md</code>: what you built, the evidence asked for below, what broke along the way, and your AI-use note (see the <a href="/courses/COURSE_ID/assignments/syllabus">Syllabus</a>).</li>
+        <li style="margin-bottom: 8px;">Submit the URL of your repository here in Canvas. The last commit before the deadline is graded.</li>
+    </ol>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Rubric</h2>
+    <table style="border-collapse: collapse; width: 100%; margin: 14px 0 26px 0;">
+        <thead>
+            <tr style="background-color: #1b1838; color: #ffffff;"><th style="padding: 10px 12px; text-align: left; border: 1px solid #dddbee;">Criterion</th><th style="padding: 10px 12px; text-align: left; border: 1px solid #dddbee;">Full credit looks like</th><th style="padding: 10px 12px; text-align: center; border: 1px solid #dddbee;">Points</th></tr>
+        </thead>
+        <tbody>
+            <tr><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Service metrics</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Correct metric types, names, and labels; no high-cardinality labels.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">20</td></tr>
+            <tr style="background-color: #f6f5fe;"><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Dashboard</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Committed dashboard shows the four panels and reads clearly.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">15</td></tr>
+            <tr><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Prediction logging and drift</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Predictions logged with versions; the drift report compares the right windows.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">30</td></tr>
+            <tr style="background-color: #f6f5fe;"><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Alerts and REPORT.md</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Both rules work; the drift alert fires on the replay; the analysis is specific.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">35</td></tr>
+            <tr style="background-color: #1b1838; color: #ffffff;"><td style="padding: 10px 12px; border: 1px solid #dddbee;" colspan="2"><strong>Total</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center;"><strong>100</strong></td></tr>
+        </tbody>
+    </table>
+    <p>Tool links are on the <a href="/courses/COURSE_ID/pages/resources">Resources</a> page. Late work needs a late token: see the <a href="/courses/COURSE_ID/assignments/syllabus">Syllabus</a> for the policy.</p>
+
+</div>

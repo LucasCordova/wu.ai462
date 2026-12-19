@@ -1,0 +1,54 @@
+<!-- AI 462 - Spring 2027 - Canvas assignment description: A4: Model Registry. No due date in the text; set it in Canvas. Put the GitHub Classroom invitation link on the Canvas assignment.
+     Paste into the Canvas Rich Content Editor (HTML view). Canvas strips <style> and webfonts,
+     so every style is inline. Palette and components: theme/README.md, theme/canvas-components.html. -->
+<div style="font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif; color: #2d3b45; line-height: 1.6;">
+    <p><img style="width: 100%;" src="https://willamette.instructure.com/files/3420564/download?download_frd=1" alt="AI 462: MLOps and Production AI Systems" /></p>
+    <h1 style="color: #1b1838; border-bottom: 3px solid #6d5dfc; padding-bottom: 8px; margin-bottom: 18px;">A4: Model Registry</h1>
+    <p style="font-size: 1.05em;"><span style="display: inline-block; background-color: #6d5dfc; color: #ffffff; font-size: 0.75em; font-weight: bold; letter-spacing: 1px; padding: 0 10px; border-radius: 10px;">ASSIGNMENT</span> &nbsp;<a href="/courses/COURSE_ID/pages/week-5">Week 5</a> &middot; MLPS Ch. 15 (Managing Model Versions); Ch. 8 &middot; individual &middot; 4.5% of the course grade</p>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Overview</h2>
+    <p>Training produces many models; production runs exactly one. The model registry is where that decision is recorded. You register ride-eta models in MLflow, evaluate them on slices, and write a promotion script that only promotes a challenger that is actually better.</p>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Learning Objectives</h2>
+    <p>By completing this assignment, you will be able to:</p>
+    <ul>
+        <li style="margin-bottom: 8px;">Register model versions with signatures and input examples.</li>
+        <li style="margin-bottom: 8px;">Use aliases (champion and challenger) to separate what is deployed from what is new.</li>
+        <li style="margin-bottom: 8px;">Evaluate a model on slices, not only on the overall metric.</li>
+        <li style="margin-bottom: 8px;">Automate a promotion decision with an explicit, written rule.</li>
+    </ul>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">What to Build</h2>
+    <ol>
+        <li style="margin-bottom: 8px;">Register your best A3 model as <code>ride-eta</code> in the MLflow Model Registry, with a model signature and input example, and give it the alias <code>champion</code>.</li>
+        <li style="margin-bottom: 8px;">Train a new model on a newer month and register it with the alias <code>challenger</code>.</li>
+        <li style="margin-bottom: 8px;">Write <code>src/ride_eta/evaluate.py</code> to score a model on a holdout month overall and by slice: pickup borough, hour of day (rush or not), and trip distance band.</li>
+        <li style="margin-bottom: 8px;">Write <code>uv run ride-eta promote</code>. It promotes the challenger only if overall RMSE improves by at least 2% <em>and</em> no slice gets more than 5% worse. Otherwise it explains why not. Keep both thresholds in config.</li>
+        <li style="margin-bottom: 8px;">Write a short model card for the champion in <code>MODEL_CARD.md</code>: intended use, training data, metrics by slice, and known limits.</li>
+    </ol>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Evidence in REPORT.md</h2>
+    <ul>
+        <li style="margin-bottom: 8px;">The slice table for champion and challenger, side by side.</li>
+        <li style="margin-bottom: 8px;">The output of one promotion that passes and one that is refused (change the thresholds to trigger it).</li>
+        <li style="margin-bottom: 8px;">One paragraph: a slice where the model is weak, and who would be hurt if it shipped.</li>
+    </ul>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Submitting</h2>
+    <ol>
+        <li style="margin-bottom: 8px;">Accept the assignment on GitHub Classroom (the link is on this assignment in Canvas). Your repository starts from a working solution to the previous assignment, so a rough week never blocks the next one.</li>
+        <li style="margin-bottom: 8px;">Commit as you go and push to <code>main</code>. The GitHub Actions checks run on every push; a green check is the minimum bar, not the grade.</li>
+        <li style="margin-bottom: 8px;">Fill in <code>REPORT.md</code>: what you built, the evidence asked for below, what broke along the way, and your AI-use note (see the <a href="/courses/COURSE_ID/assignments/syllabus">Syllabus</a>).</li>
+        <li style="margin-bottom: 8px;">Submit the URL of your repository here in Canvas. The last commit before the deadline is graded.</li>
+    </ol>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Rubric</h2>
+    <table style="border-collapse: collapse; width: 100%; margin: 14px 0 26px 0;">
+        <thead>
+            <tr style="background-color: #1b1838; color: #ffffff;"><th style="padding: 10px 12px; text-align: left; border: 1px solid #dddbee;">Criterion</th><th style="padding: 10px 12px; text-align: left; border: 1px solid #dddbee;">Full credit looks like</th><th style="padding: 10px 12px; text-align: center; border: 1px solid #dddbee;">Points</th></tr>
+        </thead>
+        <tbody>
+            <tr><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Registry use</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Versions registered with signatures; aliases used correctly.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">20</td></tr>
+            <tr style="background-color: #f6f5fe;"><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Slice evaluation</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Overall and per-slice metrics are correct and reproducible.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">25</td></tr>
+            <tr><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Promotion rule</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Both conditions enforced; refusals explain themselves; thresholds in config.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">30</td></tr>
+            <tr style="background-color: #f6f5fe;"><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Model card and REPORT.md</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Honest limits, with evidence of a pass and a refusal.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">25</td></tr>
+            <tr style="background-color: #1b1838; color: #ffffff;"><td style="padding: 10px 12px; border: 1px solid #dddbee;" colspan="2"><strong>Total</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center;"><strong>100</strong></td></tr>
+        </tbody>
+    </table>
+    <p>Tool links are on the <a href="/courses/COURSE_ID/pages/resources">Resources</a> page. Late work needs a late token: see the <a href="/courses/COURSE_ID/assignments/syllabus">Syllabus</a> for the policy.</p>
+
+</div>

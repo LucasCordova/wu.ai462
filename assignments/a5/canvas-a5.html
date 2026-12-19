@@ -1,0 +1,54 @@
+<!-- AI 462 - Spring 2027 - Canvas assignment description: A5: Containerize a Model. No due date in the text; set it in Canvas. Put the GitHub Classroom invitation link on the Canvas assignment.
+     Paste into the Canvas Rich Content Editor (HTML view). Canvas strips <style> and webfonts,
+     so every style is inline. Palette and components: theme/README.md, theme/canvas-components.html. -->
+<div style="font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif; color: #2d3b45; line-height: 1.6;">
+    <p><img style="width: 100%;" src="https://willamette.instructure.com/files/3420564/download?download_frd=1" alt="AI 462: MLOps and Production AI Systems" /></p>
+    <h1 style="color: #1b1838; border-bottom: 3px solid #6d5dfc; padding-bottom: 8px; margin-bottom: 18px;">A5: Containerize a Model</h1>
+    <p style="font-size: 1.05em;"><span style="display: inline-block; background-color: #6d5dfc; color: #ffffff; font-size: 0.75em; font-weight: bold; letter-spacing: 1px; padding: 0 10px; border-radius: 10px;">ASSIGNMENT</span> &nbsp;<a href="/courses/COURSE_ID/pages/week-6">Week 6</a> &middot; MLPS Ch. 13 (Containerization) &middot; individual &middot; 4.5% of the course grade</p>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Overview</h2>
+    <p>"It works on my machine" is not a deployment strategy. In this assignment you package ride-eta training and inference into Docker images that build the same way on any machine, today and next month.</p>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Learning Objectives</h2>
+    <p>By completing this assignment, you will be able to:</p>
+    <ul>
+        <li style="margin-bottom: 8px;">Write a Dockerfile that produces a small, reproducible image.</li>
+        <li style="margin-bottom: 8px;">Use multi-stage builds and layer caching to keep builds fast.</li>
+        <li style="margin-bottom: 8px;">Run containers as a non-root user with configuration passed in at run time.</li>
+        <li style="margin-bottom: 8px;">Tag images so every image can be traced to a commit.</li>
+    </ul>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">What to Build</h2>
+    <ol>
+        <li style="margin-bottom: 8px;">Write a multi-stage <code>Dockerfile</code>: a build stage that installs dependencies with <code>uv sync --frozen</code>, and a slim runtime stage. Pin the base image by version.</li>
+        <li style="margin-bottom: 8px;">Add a <code>.dockerignore</code> that keeps data, models, and Git history out of the build context.</li>
+        <li style="margin-bottom: 8px;">Make the image run training (<code>docker run ride-eta train</code>) and batch scoring of a parquet file (<code>docker run ride-eta score</code>), with data mounted as a volume and settings passed as environment variables.</li>
+        <li style="margin-bottom: 8px;">Run as a non-root user. Keep the runtime image under 800 MB.</li>
+        <li style="margin-bottom: 8px;">Add a <code>Makefile</code> (or <code>justfile</code>) target that builds and tags the image with the short Git SHA.</li>
+    </ol>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Evidence in REPORT.md</h2>
+    <ul>
+        <li style="margin-bottom: 8px;">Image size and build time, for a clean build and for a rebuild after changing one line of code.</li>
+        <li style="margin-bottom: 8px;">The output of <code>docker run</code> for training and for scoring.</li>
+        <li style="margin-bottom: 8px;">One paragraph: which layer ordering choice made the biggest difference to rebuild time, and why.</li>
+    </ul>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Submitting</h2>
+    <ol>
+        <li style="margin-bottom: 8px;">Accept the assignment on GitHub Classroom (the link is on this assignment in Canvas). Your repository starts from a working solution to the previous assignment, so a rough week never blocks the next one.</li>
+        <li style="margin-bottom: 8px;">Commit as you go and push to <code>main</code>. The GitHub Actions checks run on every push; a green check is the minimum bar, not the grade.</li>
+        <li style="margin-bottom: 8px;">Fill in <code>REPORT.md</code>: what you built, the evidence asked for below, what broke along the way, and your AI-use note (see the <a href="/courses/COURSE_ID/assignments/syllabus">Syllabus</a>).</li>
+        <li style="margin-bottom: 8px;">Submit the URL of your repository here in Canvas. The last commit before the deadline is graded.</li>
+    </ol>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Rubric</h2>
+    <table style="border-collapse: collapse; width: 100%; margin: 14px 0 26px 0;">
+        <thead>
+            <tr style="background-color: #1b1838; color: #ffffff;"><th style="padding: 10px 12px; text-align: left; border: 1px solid #dddbee;">Criterion</th><th style="padding: 10px 12px; text-align: left; border: 1px solid #dddbee;">Full credit looks like</th><th style="padding: 10px 12px; text-align: center; border: 1px solid #dddbee;">Points</th></tr>
+        </thead>
+        <tbody>
+            <tr><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Dockerfile</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Multi-stage, pinned, locked dependencies, sensible layer order.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">30</td></tr>
+            <tr style="background-color: #f6f5fe;"><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Runs correctly</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Training and scoring both run from the image with mounted data and env config.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">30</td></tr>
+            <tr><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Security and size</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Non-root, small context, image under 800 MB.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">20</td></tr>
+            <tr style="background-color: #f6f5fe;"><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Tagging and REPORT.md</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">SHA tags; build-time evidence and a specific explanation.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">20</td></tr>
+            <tr style="background-color: #1b1838; color: #ffffff;"><td style="padding: 10px 12px; border: 1px solid #dddbee;" colspan="2"><strong>Total</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center;"><strong>100</strong></td></tr>
+        </tbody>
+    </table>
+    <p>Tool links are on the <a href="/courses/COURSE_ID/pages/resources">Resources</a> page. Late work needs a late token: see the <a href="/courses/COURSE_ID/assignments/syllabus">Syllabus</a> for the policy.</p>
+
+</div>

@@ -1,0 +1,36 @@
+<!-- AI 462 - Spring 2027 - Canvas project assignment description: Project: Milestone 1. No due date in the text; set it in Canvas.
+     Paste into the Canvas Rich Content Editor (HTML view). Canvas strips <style> and webfonts,
+     so every style is inline. Palette and components: theme/README.md, theme/canvas-components.html. -->
+<div style="font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif; color: #2d3b45; line-height: 1.6;">
+    <p><img style="width: 100%;" src="https://willamette.instructure.com/files/3420564/download?download_frd=1" alt="AI 462: MLOps and Production AI Systems" /></p>
+    <h1 style="color: #1b1838; border-bottom: 3px solid #6d5dfc; padding-bottom: 8px; margin-bottom: 18px;">Project: Milestone 1</h1>
+    <p style="font-size: 1.05em;"><span style="display: inline-block; background-color: #22c55e; color: #ffffff; font-size: 0.75em; font-weight: bold; letter-spacing: 1px; padding: 0 10px; border-radius: 10px;">PROJECT</span> &nbsp;<a href="/courses/COURSE_ID/pages/week-10">Week 10</a> &middot; 6% of the course grade &middot; one submission per team &middot; tag <code>m1</code></p>
+    <p>Your system can be rebuilt and called. By this milestone, your model trains from versioned data in a tracked, reproducible pipeline, is registered, and answers requests through an API in a container. This is A1 to A6, applied to your own problem.</p>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">What to Submit</h2>
+    <ol>
+        <li style="margin-bottom: 8px;">A uv project with locked dependencies, config separated from code, and tests that pass in GitHub Actions.</li>
+        <li style="margin-bottom: 8px;">Data validation in front of training, with a quarantine and a threshold.</li>
+        <li style="margin-bottom: 8px;">Data under DVC and a <code>dvc.yaml</code> pipeline; every run tracked in MLflow; at least three experiments compared.</li>
+        <li style="margin-bottom: 8px;">A registered champion model, slice evaluation, and a written promotion rule.</li>
+        <li style="margin-bottom: 8px;">A Docker image and a FastAPI service with <code>/predict</code>, <code>/health</code>, and <code>/version</code>, plus API tests and a latency measurement.</li>
+        <li style="margin-bottom: 8px;">A README that lets a stranger run everything from a fresh clone in under 10 minutes.</li>
+        <li style="margin-bottom: 8px;"><code>M1.md</code>: what you built, what changed since the proposal and why, and your AI-use note.</li>
+        <li style="margin-bottom: 8px;">The repository URL here, with the <code>m1</code> tag pushed.</li>
+    </ol>
+    <p>Each team member also submits the short peer evaluation for this milestone, individually, in Canvas.</p>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Rubric</h2>
+    <table style="border-collapse: collapse; width: 100%; margin: 14px 0 26px 0;">
+        <thead>
+            <tr style="background-color: #1b1838; color: #ffffff;"><th style="padding: 10px 12px; text-align: left; border: 1px solid #dddbee;">Criterion</th><th style="padding: 10px 12px; text-align: left; border: 1px solid #dddbee;">Full credit looks like</th><th style="padding: 10px 12px; text-align: center; border: 1px solid #dddbee;">Points</th></tr>
+        </thead>
+        <tbody>
+            <tr><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Works</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Runs from a fresh clone; the API serves the registered model.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">30</td></tr>
+            <tr style="background-color: #f6f5fe;"><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Reproducible</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Pipeline and tracking let someone else reproduce the champion's metrics.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">30</td></tr>
+            <tr><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Operable</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Validation, health and version endpoints, and tests catch problems early.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">20</td></tr>
+            <tr style="background-color: #f6f5fe;"><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Explained</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">README and M1.md document and justify the decisions.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">20</td></tr>
+            <tr style="background-color: #1b1838; color: #ffffff;"><td style="padding: 10px 12px; border: 1px solid #dddbee;" colspan="2"><strong>Total</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center;"><strong>100</strong></td></tr>
+        </tbody>
+    </table>
+    <p>Late milestones lose 5% per day for up to five days; late tokens do not apply. See the <a href="/courses/COURSE_ID/pages/team-project-overview">Team Project Overview</a> for how the milestones fit together.</p>
+
+</div>

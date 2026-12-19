@@ -1,0 +1,54 @@
+<!-- AI 462 - Spring 2027 - Canvas assignment description: A2: Data Validation. No due date in the text; set it in Canvas. Put the GitHub Classroom invitation link on the Canvas assignment.
+     Paste into the Canvas Rich Content Editor (HTML view). Canvas strips <style> and webfonts,
+     so every style is inline. Palette and components: theme/README.md, theme/canvas-components.html. -->
+<div style="font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif; color: #2d3b45; line-height: 1.6;">
+    <p><img style="width: 100%;" src="https://willamette.instructure.com/files/3420564/download?download_frd=1" alt="AI 462: MLOps and Production AI Systems" /></p>
+    <h1 style="color: #1b1838; border-bottom: 3px solid #6d5dfc; padding-bottom: 8px; margin-bottom: 18px;">A2: Data Validation</h1>
+    <p style="font-size: 1.05em;"><span style="display: inline-block; background-color: #6d5dfc; color: #ffffff; font-size: 0.75em; font-weight: bold; letter-spacing: 1px; padding: 0 10px; border-radius: 10px;">ASSIGNMENT</span> &nbsp;<a href="/courses/COURSE_ID/pages/week-3">Week 3</a> &middot; MLPS Ch. 2 and 3 &middot; individual &middot; 4.5% of the course grade</p>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Overview</h2>
+    <p>Most production model failures start as data failures: a column changes type, a sensor reports zeros, a vendor ships a month of duplicates. In this assignment you put a gate in front of the ride-eta pipeline that stops bad data before it reaches training.</p>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Learning Objectives</h2>
+    <p>By completing this assignment, you will be able to:</p>
+    <ul>
+        <li style="margin-bottom: 8px;">Express data expectations as an explicit, versioned schema.</li>
+        <li style="margin-bottom: 8px;">Separate bad rows from good ones without losing them.</li>
+        <li style="margin-bottom: 8px;">Decide when a data problem should stop the pipeline and when it should only warn.</li>
+        <li style="margin-bottom: 8px;">Test validation code against deliberately broken data.</li>
+    </ul>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">What to Build</h2>
+    <ol>
+        <li style="margin-bottom: 8px;">Write a <a href="https://pandera.readthedocs.io/" target="_blank" rel="noopener">pandera</a> schema in <code>src/ride_eta/schema.py</code> for the raw trip table: column types, allowed ranges (for example, duration between 1 and 60 minutes), valid location IDs, and nullability.</li>
+        <li style="margin-bottom: 8px;">Add a <code>validate</code> step that runs before feature engineering. Rows that fail go to <code>data/quarantine/</code> with the reason they failed; valid rows continue.</li>
+        <li style="margin-bottom: 8px;">Stop the pipeline with a clear error if more than 5% of rows fail, and make that threshold a config value.</li>
+        <li style="margin-bottom: 8px;">Write a validation summary (rows in, rows passed, failures by check) to <code>reports/validation.json</code> on every run.</li>
+        <li style="margin-bottom: 8px;">The starter repository includes <code>tests/data/broken_trips.parquet</code>. Write tests showing that each kind of break in it is caught, and add one break of your own.</li>
+    </ol>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Evidence in REPORT.md</h2>
+    <ul>
+        <li style="margin-bottom: 8px;">The validation summary for one real month of data.</li>
+        <li style="margin-bottom: 8px;">The failure counts by check, and which check you were surprised fired.</li>
+        <li style="margin-bottom: 8px;">One paragraph: which checks should block training, which should only warn, and why.</li>
+    </ul>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Submitting</h2>
+    <ol>
+        <li style="margin-bottom: 8px;">Accept the assignment on GitHub Classroom (the link is on this assignment in Canvas). Your repository starts from a working solution to the previous assignment, so a rough week never blocks the next one.</li>
+        <li style="margin-bottom: 8px;">Commit as you go and push to <code>main</code>. The GitHub Actions checks run on every push; a green check is the minimum bar, not the grade.</li>
+        <li style="margin-bottom: 8px;">Fill in <code>REPORT.md</code>: what you built, the evidence asked for below, what broke along the way, and your AI-use note (see the <a href="/courses/COURSE_ID/assignments/syllabus">Syllabus</a>).</li>
+        <li style="margin-bottom: 8px;">Submit the URL of your repository here in Canvas. The last commit before the deadline is graded.</li>
+    </ol>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Rubric</h2>
+    <table style="border-collapse: collapse; width: 100%; margin: 14px 0 26px 0;">
+        <thead>
+            <tr style="background-color: #1b1838; color: #ffffff;"><th style="padding: 10px 12px; text-align: left; border: 1px solid #dddbee;">Criterion</th><th style="padding: 10px 12px; text-align: left; border: 1px solid #dddbee;">Full credit looks like</th><th style="padding: 10px 12px; text-align: center; border: 1px solid #dddbee;">Points</th></tr>
+        </thead>
+        <tbody>
+            <tr><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Schema</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Covers types, ranges, categories, and nulls; every rule has a reason in a comment.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">30</td></tr>
+            <tr style="background-color: #f6f5fe;"><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Quarantine and threshold</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Bad rows are kept with reasons; the threshold stops the run and is configurable.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">25</td></tr>
+            <tr><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Tests</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Every break in the broken file is caught, plus one of your own; tests pass in CI.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">25</td></tr>
+            <tr style="background-color: #f6f5fe;"><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>REPORT.md</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Evidence included; the block or warn reasoning is specific to this data.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">20</td></tr>
+            <tr style="background-color: #1b1838; color: #ffffff;"><td style="padding: 10px 12px; border: 1px solid #dddbee;" colspan="2"><strong>Total</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center;"><strong>100</strong></td></tr>
+        </tbody>
+    </table>
+    <p>Tool links are on the <a href="/courses/COURSE_ID/pages/resources">Resources</a> page. Late work needs a late token: see the <a href="/courses/COURSE_ID/assignments/syllabus">Syllabus</a> for the policy.</p>
+
+</div>

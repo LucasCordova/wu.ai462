@@ -1,0 +1,54 @@
+<!-- AI 462 - Spring 2027 - Canvas assignment description: A8: CI/CD and Kubernetes. No due date in the text; set it in Canvas. Put the GitHub Classroom invitation link on the Canvas assignment.
+     Paste into the Canvas Rich Content Editor (HTML view). Canvas strips <style> and webfonts,
+     so every style is inline. Palette and components: theme/README.md, theme/canvas-components.html. -->
+<div style="font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif; color: #2d3b45; line-height: 1.6;">
+    <p><img style="width: 100%;" src="https://willamette.instructure.com/files/3420564/download?download_frd=1" alt="AI 462: MLOps and Production AI Systems" /></p>
+    <h1 style="color: #1b1838; border-bottom: 3px solid #6d5dfc; padding-bottom: 8px; margin-bottom: 18px;">A8: CI/CD and Kubernetes</h1>
+    <p style="font-size: 1.05em;"><span style="display: inline-block; background-color: #6d5dfc; color: #ffffff; font-size: 0.75em; font-weight: bold; letter-spacing: 1px; padding: 0 10px; border-radius: 10px;">ASSIGNMENT</span> &nbsp;<a href="/courses/COURSE_ID/pages/week-10">Week 10</a> &middot; MLPS Ch. 15 (Continuous Integration and Continuous Deployment); Ch. 13 (Building Scalable Infrastructure) &middot; individual &middot; 4.5% of the course grade</p>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Overview</h2>
+    <p>Shipping should be boring. You make every push to ride-eta run the tests and build an image automatically, then deploy that image to a local Kubernetes cluster where it can roll forward and back without downtime.</p>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Learning Objectives</h2>
+    <p>By completing this assignment, you will be able to:</p>
+    <ul>
+        <li style="margin-bottom: 8px;">Build a CI pipeline that lints, tests, validates, and builds on every push.</li>
+        <li style="margin-bottom: 8px;">Publish versioned images to a container registry.</li>
+        <li style="margin-bottom: 8px;">Deploy a model service to Kubernetes with probes, resources, and replicas.</li>
+        <li style="margin-bottom: 8px;">Roll out and roll back a new version safely.</li>
+    </ul>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">What to Build</h2>
+    <ol>
+        <li style="margin-bottom: 8px;">Write <code>.github/workflows/ci.yml</code>: ruff, pytest, data validation on a small sample, and a Docker build, on every push and pull request.</li>
+        <li style="margin-bottom: 8px;">On pushes to <code>main</code>, push the image to GitHub Container Registry, tagged with the commit SHA.</li>
+        <li style="margin-bottom: 8px;">Create a local cluster with <a href="https://kind.sigs.k8s.io/" target="_blank" rel="noopener">kind</a>. Write manifests in <code>k8s/</code>: a Deployment with 2 replicas, readiness and liveness probes on <code>/health</code>, CPU and memory requests and limits, and a Service.</li>
+        <li style="margin-bottom: 8px;">Add <code>make deploy TAG=&lt;sha&gt;</code>, which sets the image tag and applies the manifests.</li>
+        <li style="margin-bottom: 8px;">Roll out a new version while sending requests in a loop, and show no failed requests. Then roll back with <code>kubectl rollout undo</code>.</li>
+    </ol>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Evidence in REPORT.md</h2>
+    <ul>
+        <li style="margin-bottom: 8px;">A link to a green workflow run and the image in GHCR.</li>
+        <li style="margin-bottom: 8px;"><code>kubectl get pods</code> and <code>kubectl rollout history</code> output.</li>
+        <li style="margin-bottom: 8px;">The request log during rollout and rollback, and one paragraph on what the readiness probe protected you from.</li>
+    </ul>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Submitting</h2>
+    <ol>
+        <li style="margin-bottom: 8px;">Accept the assignment on GitHub Classroom (the link is on this assignment in Canvas). Your repository starts from a working solution to the previous assignment, so a rough week never blocks the next one.</li>
+        <li style="margin-bottom: 8px;">Commit as you go and push to <code>main</code>. The GitHub Actions checks run on every push; a green check is the minimum bar, not the grade.</li>
+        <li style="margin-bottom: 8px;">Fill in <code>REPORT.md</code>: what you built, the evidence asked for below, what broke along the way, and your AI-use note (see the <a href="/courses/COURSE_ID/assignments/syllabus">Syllabus</a>).</li>
+        <li style="margin-bottom: 8px;">Submit the URL of your repository here in Canvas. The last commit before the deadline is graded.</li>
+    </ol>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Rubric</h2>
+    <table style="border-collapse: collapse; width: 100%; margin: 14px 0 26px 0;">
+        <thead>
+            <tr style="background-color: #1b1838; color: #ffffff;"><th style="padding: 10px 12px; text-align: left; border: 1px solid #dddbee;">Criterion</th><th style="padding: 10px 12px; text-align: left; border: 1px solid #dddbee;">Full credit looks like</th><th style="padding: 10px 12px; text-align: center; border: 1px solid #dddbee;">Points</th></tr>
+        </thead>
+        <tbody>
+            <tr><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>CI pipeline</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Lint, tests, validation, and build run on every push; failures block merges.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">25</td></tr>
+            <tr style="background-color: #f6f5fe;"><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Image publishing</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Images pushed to GHCR with SHA tags from main only.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">15</td></tr>
+            <tr><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Kubernetes manifests</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Replicas, probes, resources, and Service are correct.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">30</td></tr>
+            <tr style="background-color: #f6f5fe;"><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Rollout, rollback, and REPORT.md</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Zero failed requests shown; rollback works; the explanation is specific.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">30</td></tr>
+            <tr style="background-color: #1b1838; color: #ffffff;"><td style="padding: 10px 12px; border: 1px solid #dddbee;" colspan="2"><strong>Total</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center;"><strong>100</strong></td></tr>
+        </tbody>
+    </table>
+    <p>Tool links are on the <a href="/courses/COURSE_ID/pages/resources">Resources</a> page. Late work needs a late token: see the <a href="/courses/COURSE_ID/assignments/syllabus">Syllabus</a> for the policy.</p>
+
+</div>

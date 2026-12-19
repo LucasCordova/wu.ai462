@@ -73,8 +73,10 @@ the kicker.
 
 ## Images on Canvas
 
-Canvas pages reference images by absolute URL:
-`https://raw.githubusercontent.com/LucasCordova/wu.ai462/main/course-assets/header.png`.
-This works because the repository is public. If it ever goes private, upload the PNGs to
-Canvas Files and swap the `src` attributes. Upload `course-card.png` as the Canvas course
-card image (Settings, Image) and use `icon.png` wherever a square icon is needed.
+The header and course card are uploaded to Canvas Files, and every page uses the Canvas link:
+
+- Header (`header.png`): `https://willamette.instructure.com/files/3420564/download?download_frd=1`
+- Course card (`course-card.png`): `https://willamette.instructure.com/files/3420563/download?download_frd=1`
+
+If you regenerate a PNG, re-upload it to Canvas Files and swap the `src` in every page.
+Use `icon.png` wherever a square icon is needed.

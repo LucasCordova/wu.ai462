@@ -1,0 +1,56 @@
+<!-- AI 462 - Spring 2027 - Canvas assignment description: A1: From Notebook to Package. No due date in the text; set it in Canvas. Put the GitHub Classroom invitation link on the Canvas assignment.
+     Paste into the Canvas Rich Content Editor (HTML view). Canvas strips <style> and webfonts,
+     so every style is inline. Palette and components: theme/README.md, theme/canvas-components.html. -->
+<div style="font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif; color: #2d3b45; line-height: 1.6;">
+    <p><img style="width: 100%;" src="https://willamette.instructure.com/files/3420564/download?download_frd=1" alt="AI 462: MLOps and Production AI Systems" /></p>
+    <h1 style="color: #1b1838; border-bottom: 3px solid #6d5dfc; padding-bottom: 8px; margin-bottom: 18px;">A1: From Notebook to Package</h1>
+    <p style="font-size: 1.05em;"><span style="display: inline-block; background-color: #6d5dfc; color: #ffffff; font-size: 0.75em; font-weight: bold; letter-spacing: 1px; padding: 0 10px; border-radius: 10px;">ASSIGNMENT</span> &nbsp;<a href="/courses/COURSE_ID/pages/week-2">Week 2</a> &middot; MLPS Ch. 1 &middot; individual &middot; 4.5% of the course grade</p>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Overview</h2>
+    <p>Every assignment this semester grows the <strong>ride-eta</strong> running example, a model that predicts NYC taxi trip duration from public TLC trip records. It starts the way most models start: as a notebook that works on one laptop, once. Your job is to turn that notebook into a tested, installable Python project that anyone can clone and run with one command.</p>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Learning Objectives</h2>
+    <p>By completing this assignment, you will be able to:</p>
+    <ul>
+        <li style="margin-bottom: 8px;">Structure ML code as an installable Python package with a <code>src/</code> layout.</li>
+        <li style="margin-bottom: 8px;">Pin every dependency with uv so the environment can be rebuilt exactly.</li>
+        <li style="margin-bottom: 8px;">Separate configuration from code, and expose training as a command-line entry point.</li>
+        <li style="margin-bottom: 8px;">Write unit tests for feature code and run them automatically.</li>
+    </ul>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">What to Build</h2>
+    <ol>
+        <li style="margin-bottom: 8px;">Create a uv project named <code>ride_eta</code> with a <code>src/ride_eta/</code> package. Commit <code>pyproject.toml</code> and <code>uv.lock</code>.</li>
+        <li style="margin-bottom: 8px;">Move the notebook's code into modules: <code>data.py</code> (download and load a month of trips), <code>features.py</code> (feature engineering), and <code>train.py</code> (fit, evaluate, save).</li>
+        <li style="margin-bottom: 8px;">Move every hard-coded value (data month, feature list, model hyperparameters, paths) into <code>config.yaml</code>.</li>
+        <li style="margin-bottom: 8px;">Add a command, <code>uv run ride-eta train --config config.yaml</code>, that trains the model, prints validation RMSE, and writes <code>models/model.pkl</code>.</li>
+        <li style="margin-bottom: 8px;">Write at least <strong>six</strong> pytest tests for <code>features.py</code>, including edge cases (zero-distance trips, missing values, trips that cross midnight).</li>
+        <li style="margin-bottom: 8px;">Make <code>uv run ruff check</code> and <code>uv run pytest</code> pass, then update the README with setup and run instructions.</li>
+    </ol>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Evidence in REPORT.md</h2>
+    <ul>
+        <li style="margin-bottom: 8px;">The validation RMSE from the notebook and from your command, side by side. They should match.</li>
+        <li style="margin-bottom: 8px;">The output of <code>uv run pytest</code>.</li>
+        <li style="margin-bottom: 8px;">One paragraph: which notebook habit (hidden state, out-of-order cells, hard-coded paths) would have bitten you first in production, and how your structure prevents it.</li>
+    </ul>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Submitting</h2>
+    <ol>
+        <li style="margin-bottom: 8px;">Accept the assignment on GitHub Classroom (the link is on this assignment in Canvas). Your repository starts from a working solution to the previous assignment, so a rough week never blocks the next one.</li>
+        <li style="margin-bottom: 8px;">Commit as you go and push to <code>main</code>. The GitHub Actions checks run on every push; a green check is the minimum bar, not the grade.</li>
+        <li style="margin-bottom: 8px;">Fill in <code>REPORT.md</code>: what you built, the evidence asked for below, what broke along the way, and your AI-use note (see the <a href="/courses/COURSE_ID/assignments/syllabus">Syllabus</a>).</li>
+        <li style="margin-bottom: 8px;">Submit the URL of your repository here in Canvas. The last commit before the deadline is graded.</li>
+    </ol>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Rubric</h2>
+    <table style="border-collapse: collapse; width: 100%; margin: 14px 0 26px 0;">
+        <thead>
+            <tr style="background-color: #1b1838; color: #ffffff;"><th style="padding: 10px 12px; text-align: left; border: 1px solid #dddbee;">Criterion</th><th style="padding: 10px 12px; text-align: left; border: 1px solid #dddbee;">Full credit looks like</th><th style="padding: 10px 12px; text-align: center; border: 1px solid #dddbee;">Points</th></tr>
+        </thead>
+        <tbody>
+            <tr><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Package and entry point</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Installs with <code>uv sync</code> on a fresh clone; the <code>ride-eta train</code> command runs end to end.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">30</td></tr>
+            <tr style="background-color: #f6f5fe;"><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Reproducibility</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Locked dependencies, no hard-coded values in code, and the RMSE matches the notebook.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">20</td></tr>
+            <tr><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Tests</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Six or more meaningful tests, including edge cases; all pass in CI.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">25</td></tr>
+            <tr style="background-color: #f6f5fe;"><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Code quality</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Clear module boundaries, small functions, passes ruff.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">10</td></tr>
+            <tr><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>REPORT.md</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Evidence included and the reflection is specific.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">15</td></tr>
+            <tr style="background-color: #1b1838; color: #ffffff;"><td style="padding: 10px 12px; border: 1px solid #dddbee;" colspan="2"><strong>Total</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center;"><strong>100</strong></td></tr>
+        </tbody>
+    </table>
+    <p>Tool links are on the <a href="/courses/COURSE_ID/pages/resources">Resources</a> page. Late work needs a late token: see the <a href="/courses/COURSE_ID/assignments/syllabus">Syllabus</a> for the policy.</p>
+
+</div>

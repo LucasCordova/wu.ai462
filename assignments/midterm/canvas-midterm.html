@@ -1,0 +1,45 @@
+<!-- AI 462 - Spring 2027 - Canvas assignment description: Midterm (explanatory video). No due date in the text; set it in Canvas.
+     Paste into the Canvas Rich Content Editor (HTML view). Canvas strips <style> and webfonts,
+     so every style is inline. Palette and components: theme/README.md, theme/canvas-components.html. -->
+<div style="font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif; color: #2d3b45; line-height: 1.6;">
+    <p><img style="width: 100%;" src="https://willamette.instructure.com/files/3420564/download?download_frd=1" alt="AI 462: MLOps and Production AI Systems" /></p>
+    <h1 style="color: #1b1838; border-bottom: 3px solid #6d5dfc; padding-bottom: 8px; margin-bottom: 18px;">Midterm: Explanatory Video</h1>
+    <p style="font-size: 1.05em;"><span style="display: inline-block; background-color: #f5a524; color: #ffffff; font-size: 0.75em; font-weight: bold; letter-spacing: 1px; padding: 0 10px; border-radius: 10px;">MIDTERM</span> &nbsp;Covers A1 to A6 &middot; individual &middot; 15% of the course grade &middot; work session in <a href="/courses/COURSE_ID/pages/week-8">Week 8</a></p>
+    <p>Instead of a written exam, you will make a <strong>10 to 15 minute video</strong> that explains the production pipeline you built in A1 to A6, the way a good educational YouTube video explains an idea. The question it answers: <em>how does a ride-eta prediction get from raw data to an API response, and why does each piece exist?</em></p>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">What the Video Covers</h2>
+    <ul>
+        <li style="margin-bottom: 8px;"><strong>The problem:</strong> what ride-eta predicts, who would call it, and what failure would cost.</li>
+        <li style="margin-bottom: 8px;"><strong>Reproducible training:</strong> how the package, locked dependencies, and config (A1) make a run repeatable.</li>
+        <li style="margin-bottom: 8px;"><strong>Data validation:</strong> what your gate catches, shown on broken data (A2).</li>
+        <li style="margin-bottom: 8px;"><strong>Versioning and tracking:</strong> how DVC and MLflow let you trace a model back to its data, code, and settings (A3).</li>
+        <li style="margin-bottom: 8px;"><strong>The registry:</strong> champion and challenger, slice evaluation, and your promotion rule (A4).</li>
+        <li style="margin-bottom: 8px;"><strong>Packaging and serving:</strong> the container and the API, ending with a live request and its response (A5, A6).</li>
+        <li style="margin-bottom: 8px;"><strong>One design decision you would change</strong>, and why.</li>
+    </ul>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Requirements</h2>
+    <ul>
+        <li style="margin-bottom: 8px;">10 to 15 minutes. Videos outside that range lose points.</li>
+        <li style="margin-bottom: 8px;">Your screen and your voice throughout; your face on camera is optional.</li>
+        <li style="margin-bottom: 8px;">Show real commands and real output from your repositories. Prepared slides are fine for diagrams.</li>
+        <li style="margin-bottom: 8px;">Explain <em>why</em>, not only <em>what</em>. A narrated list of commands earns little credit.</li>
+        <li style="margin-bottom: 8px;">Include chapter markers or a timestamp list in the submission comment.</li>
+    </ul>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Submitting</h2>
+    <p>Upload the video to this assignment with Canvas Studio, or submit an unlisted YouTube link. Late tokens do not apply, and the midterm cannot be made up.</p>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Rubric</h2>
+    <table style="border-collapse: collapse; width: 100%; margin: 14px 0 26px 0;">
+        <thead>
+            <tr style="background-color: #1b1838; color: #ffffff;"><th style="padding: 10px 12px; text-align: left; border: 1px solid #dddbee;">Criterion</th><th style="padding: 10px 12px; text-align: left; border: 1px solid #dddbee;">Full credit looks like</th><th style="padding: 10px 12px; text-align: center; border: 1px solid #dddbee;">Points</th></tr>
+        </thead>
+        <tbody>
+            <tr><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Technical accuracy</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Every component is described correctly and shown working.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">30</td></tr>
+            <tr style="background-color: #f6f5fe;"><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Explanation of why</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Each piece is motivated by the failure it prevents.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">25</td></tr>
+            <tr><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Coverage</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">All seven topics above, in a sensible order.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">20</td></tr>
+            <tr style="background-color: #f6f5fe;"><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Production quality</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Clear audio, readable screen, good pacing, within the time limit.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">15</td></tr>
+            <tr><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Reflection</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">A specific design decision you would change, with reasons.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">10</td></tr>
+            <tr style="background-color: #1b1838; color: #ffffff;"><td style="padding: 10px 12px; border: 1px solid #dddbee;" colspan="2"><strong>Total</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center;"><strong>100</strong></td></tr>
+        </tbody>
+    </table>
+    <p>Watch a few minutes of a channel you like before you record, and copy what makes it easy to follow. Bring a draft outline to <a href="https://lpcordova.phd/meet">Doctor's Hours</a> if you want feedback.</p>
+
+</div>

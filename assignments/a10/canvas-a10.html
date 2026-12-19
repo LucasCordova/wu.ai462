@@ -1,0 +1,58 @@
+<!-- AI 462 - Spring 2027 - Canvas assignment description: A10: Safe Release and Incident Drill. No due date in the text; set it in Canvas. Put the GitHub Classroom invitation link on the Canvas assignment.
+     Paste into the Canvas Rich Content Editor (HTML view). Canvas strips <style> and webfonts,
+     so every style is inline. Palette and components: theme/README.md, theme/canvas-components.html. -->
+<div style="font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif; color: #2d3b45; line-height: 1.6;">
+    <p><img style="width: 100%;" src="https://willamette.instructure.com/files/3420564/download?download_frd=1" alt="AI 462: MLOps and Production AI Systems" /></p>
+    <h1 style="color: #1b1838; border-bottom: 3px solid #6d5dfc; padding-bottom: 8px; margin-bottom: 18px;">A10: Safe Release and Incident Drill</h1>
+    <p style="font-size: 1.05em;"><span style="display: inline-block; background-color: #6d5dfc; color: #ffffff; font-size: 0.75em; font-weight: bold; letter-spacing: 1px; padding: 0 10px; border-radius: 10px;">ASSIGNMENT</span> &nbsp;<a href="/courses/COURSE_ID/pages/week-13">Week 13</a> &middot; MLPS Ch. 15 (Progressive Delivery) &middot; individual &middot; 4.5% of the course grade</p>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Overview</h2>
+    <p>The last two skills of the semester: shipping a new model without betting everything on it, and handling the day something goes wrong anyway. You run a canary release of a ride-eta challenger, decide with data whether to promote it, and then respond to an incident I inject into your system.</p>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Learning Objectives</h2>
+    <p>By completing this assignment, you will be able to:</p>
+    <ul>
+        <li style="margin-bottom: 8px;">Run a canary release that sends a fraction of traffic to a new model.</li>
+        <li style="margin-bottom: 8px;">Compare two models on live traffic with a confidence interval, not a single number.</li>
+        <li style="margin-bottom: 8px;">Detect, mitigate, and resolve an incident under time pressure.</li>
+        <li style="margin-bottom: 8px;">Write a blameless postmortem that leads to concrete fixes.</li>
+    </ul>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">What to Build</h2>
+    <ol>
+        <li style="margin-bottom: 8px;">Deploy the challenger as a second Deployment in your kind cluster and route 10% of traffic to it (by weighted routing in a small router, or by replica ratio). Both versions report their model version in metrics.</li>
+        <li style="margin-bottom: 8px;">Replay a week of labeled trips through the service. Compare champion and challenger on latency and absolute error, and compute a bootstrap 95% confidence interval for the difference in mean absolute error.</li>
+        <li style="margin-bottom: 8px;">Decide: promote, keep the canary running, or roll back. Carry out the decision.</li>
+        <li style="margin-bottom: 8px;"><strong>Incident drill (in class, Thursday of week 13):</strong> run <code>make drill</code> with the token I give you. Something in your system will break. Detect it from your dashboards and alerts, mitigate it, and keep a timestamped incident log.</li>
+        <li style="margin-bottom: 8px;">Write <code>POSTMORTEM.md</code> from the provided template: summary, impact, timeline, root cause, what went well, what did not, and action items with owners.</li>
+    </ol>
+    <div style="background-color: #fef6e7; border-left: 4px solid #f5a524; padding: 14px 18px; margin: 22px 0;">
+        <p style="margin: 0 0 6px 0; font-family: 'Courier New', monospace; letter-spacing: 2px; color: #1b1838;"><strong>&#9888; ATTEND THE DRILL</strong></p>
+        <div style="margin: 0;"><p style="margin: 0;">The incident drill runs during class and cannot be made up. If you know you will miss that day, tell me in advance.</p></div>
+    </div>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Evidence in REPORT.md</h2>
+    <ul>
+        <li style="margin-bottom: 8px;">The canary comparison table and the confidence interval, with your decision.</li>
+        <li style="margin-bottom: 8px;">Your incident log, with the time to detect and the time to mitigate.</li>
+        <li style="margin-bottom: 8px;">The postmortem, which counts as the reflection for this assignment.</li>
+    </ul>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Submitting</h2>
+    <ol>
+        <li style="margin-bottom: 8px;">Accept the assignment on GitHub Classroom (the link is on this assignment in Canvas). Your repository starts from a working solution to the previous assignment, so a rough week never blocks the next one.</li>
+        <li style="margin-bottom: 8px;">Commit as you go and push to <code>main</code>. The GitHub Actions checks run on every push; a green check is the minimum bar, not the grade.</li>
+        <li style="margin-bottom: 8px;">Fill in <code>REPORT.md</code>: what you built, the evidence asked for below, what broke along the way, and your AI-use note (see the <a href="/courses/COURSE_ID/assignments/syllabus">Syllabus</a>).</li>
+        <li style="margin-bottom: 8px;">Submit the URL of your repository here in Canvas. The last commit before the deadline is graded.</li>
+    </ol>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Rubric</h2>
+    <table style="border-collapse: collapse; width: 100%; margin: 14px 0 26px 0;">
+        <thead>
+            <tr style="background-color: #1b1838; color: #ffffff;"><th style="padding: 10px 12px; text-align: left; border: 1px solid #dddbee;">Criterion</th><th style="padding: 10px 12px; text-align: left; border: 1px solid #dddbee;">Full credit looks like</th><th style="padding: 10px 12px; text-align: center; border: 1px solid #dddbee;">Points</th></tr>
+        </thead>
+        <tbody>
+            <tr><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Canary release</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Traffic split works; both versions are observable separately.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">25</td></tr>
+            <tr style="background-color: #f6f5fe;"><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Comparison and decision</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Correct bootstrap interval; the decision follows from the evidence.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">25</td></tr>
+            <tr><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Incident response</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Detected from monitoring, mitigated, and logged with timestamps.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">20</td></tr>
+            <tr style="background-color: #f6f5fe;"><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Postmortem</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Blameless, specific root cause, and actionable items with owners.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">30</td></tr>
+            <tr style="background-color: #1b1838; color: #ffffff;"><td style="padding: 10px 12px; border: 1px solid #dddbee;" colspan="2"><strong>Total</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center;"><strong>100</strong></td></tr>
+        </tbody>
+    </table>
+    <p>Tool links are on the <a href="/courses/COURSE_ID/pages/resources">Resources</a> page. Late work needs a late token: see the <a href="/courses/COURSE_ID/assignments/syllabus">Syllabus</a> for the policy.</p>
+
+</div>

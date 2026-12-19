@@ -1,0 +1,54 @@
+<!-- AI 462 - Spring 2027 - Canvas assignment description: A3: Versioned Data, Tracked Experiments. No due date in the text; set it in Canvas. Put the GitHub Classroom invitation link on the Canvas assignment.
+     Paste into the Canvas Rich Content Editor (HTML view). Canvas strips <style> and webfonts,
+     so every style is inline. Palette and components: theme/README.md, theme/canvas-components.html. -->
+<div style="font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif; color: #2d3b45; line-height: 1.6;">
+    <p><img style="width: 100%;" src="https://willamette.instructure.com/files/3420564/download?download_frd=1" alt="AI 462: MLOps and Production AI Systems" /></p>
+    <h1 style="color: #1b1838; border-bottom: 3px solid #6d5dfc; padding-bottom: 8px; margin-bottom: 18px;">A3: Versioned Data, Tracked Experiments</h1>
+    <p style="font-size: 1.05em;"><span style="display: inline-block; background-color: #6d5dfc; color: #ffffff; font-size: 0.75em; font-weight: bold; letter-spacing: 1px; padding: 0 10px; border-radius: 10px;">ASSIGNMENT</span> &nbsp;<a href="/courses/COURSE_ID/pages/week-4">Week 4</a> &middot; MLPS Ch. 4; Ch. 15 (Experiment Tracking) &middot; individual &middot; 4.5% of the course grade</p>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Overview</h2>
+    <p>A model is the product of code, data, and settings. Git versions the code; this assignment versions the other two. You put the ride-eta data under DVC, rebuild training as a DVC pipeline, and log every run to MLflow so any result can be traced and reproduced.</p>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Learning Objectives</h2>
+    <p>By completing this assignment, you will be able to:</p>
+    <ul>
+        <li style="margin-bottom: 8px;">Version datasets with DVC and keep large files out of Git.</li>
+        <li style="margin-bottom: 8px;">Define training as a reproducible pipeline of stages.</li>
+        <li style="margin-bottom: 8px;">Log parameters, metrics, and artifacts to MLflow, and compare runs.</li>
+        <li style="margin-bottom: 8px;">Reproduce a past result from its commit alone.</li>
+    </ul>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">What to Build</h2>
+    <ol>
+        <li style="margin-bottom: 8px;">Initialize DVC, add the raw data, and configure a local DVC remote (a folder outside the repository). Commit the <code>.dvc</code> files, not the data.</li>
+        <li style="margin-bottom: 8px;">Write <code>dvc.yaml</code> with three stages, <code>prepare</code>, <code>validate</code>, and <code>train</code>, with their dependencies, parameters (from <code>params.yaml</code>), and outputs.</li>
+        <li style="margin-bottom: 8px;">Run an MLflow tracking server locally and log every training run: parameters, validation RMSE and MAE, the trained model, and the data version (the DVC hash).</li>
+        <li style="margin-bottom: 8px;">Run at least <strong>four</strong> experiments that change one thing at a time (a feature, a hyperparameter, the training month). Use <code>dvc exp run</code> or plain runs.</li>
+        <li style="margin-bottom: 8px;">Check out an earlier commit in a fresh clone, run <code>dvc pull</code> and <code>dvc repro</code>, and confirm you get the same metrics.</li>
+    </ol>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Evidence in REPORT.md</h2>
+    <ul>
+        <li style="margin-bottom: 8px;">A screenshot of the MLflow comparison view across your runs.</li>
+        <li style="margin-bottom: 8px;">A table of your experiments: what changed, RMSE, and the run ID.</li>
+        <li style="margin-bottom: 8px;">The commands and output that show the reproduced result matched.</li>
+    </ul>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Submitting</h2>
+    <ol>
+        <li style="margin-bottom: 8px;">Accept the assignment on GitHub Classroom (the link is on this assignment in Canvas). Your repository starts from a working solution to the previous assignment, so a rough week never blocks the next one.</li>
+        <li style="margin-bottom: 8px;">Commit as you go and push to <code>main</code>. The GitHub Actions checks run on every push; a green check is the minimum bar, not the grade.</li>
+        <li style="margin-bottom: 8px;">Fill in <code>REPORT.md</code>: what you built, the evidence asked for below, what broke along the way, and your AI-use note (see the <a href="/courses/COURSE_ID/assignments/syllabus">Syllabus</a>).</li>
+        <li style="margin-bottom: 8px;">Submit the URL of your repository here in Canvas. The last commit before the deadline is graded.</li>
+    </ol>
+    <h2 style="color: #1b1838; border-bottom: 2px solid #dddbee; padding-bottom: 6px; margin-top: 40px; margin-bottom: 16px;">Rubric</h2>
+    <table style="border-collapse: collapse; width: 100%; margin: 14px 0 26px 0;">
+        <thead>
+            <tr style="background-color: #1b1838; color: #ffffff;"><th style="padding: 10px 12px; text-align: left; border: 1px solid #dddbee;">Criterion</th><th style="padding: 10px 12px; text-align: left; border: 1px solid #dddbee;">Full credit looks like</th><th style="padding: 10px 12px; text-align: center; border: 1px solid #dddbee;">Points</th></tr>
+        </thead>
+        <tbody>
+            <tr><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>DVC setup</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Data tracked by DVC with a working remote; no data files in Git.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">20</td></tr>
+            <tr style="background-color: #f6f5fe;"><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Pipeline</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Stages, dependencies, params, and outputs are correct; <code>dvc repro</code> skips unchanged stages.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">25</td></tr>
+            <tr><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Experiment tracking</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">Every run logs params, metrics, model, and data version; four or more controlled experiments.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">30</td></tr>
+            <tr style="background-color: #f6f5fe;"><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;"><strong>Reproduction and REPORT.md</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; vertical-align: top;">The earlier result is reproduced from a fresh clone, with evidence.</td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center; white-space: nowrap; vertical-align: top;">25</td></tr>
+            <tr style="background-color: #1b1838; color: #ffffff;"><td style="padding: 10px 12px; border: 1px solid #dddbee;" colspan="2"><strong>Total</strong></td><td style="padding: 10px 12px; border: 1px solid #dddbee; text-align: center;"><strong>100</strong></td></tr>
+        </tbody>
+    </table>
+    <p>Tool links are on the <a href="/courses/COURSE_ID/pages/resources">Resources</a> page. Late work needs a late token: see the <a href="/courses/COURSE_ID/assignments/syllabus">Syllabus</a> for the policy.</p>
+
+</div>
